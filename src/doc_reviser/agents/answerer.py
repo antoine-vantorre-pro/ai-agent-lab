@@ -1,4 +1,4 @@
-# envoyer une demande au modele et recuperer la reponse
+# agent "prof"
 
 from langchain_ollama import ChatOllama
 
@@ -8,9 +8,9 @@ model = ChatOllama(
 )
 
 
-def answerer(state: dict) -> dict:
-    question = state["question"]
-    passages = state.get("passages", [])
+def answerer(DocReviserState: dict) -> dict:
+    current_question = DocReviserState["question"][-1]
+    passages = DocReviserState.get("passages", [])
 
     passages_text = "\n\n".join(
         f"[{passage['id']}] {passage['text']}"
@@ -41,7 +41,7 @@ Règles importantes :
   par exemple [P1]. N'invente pas de référence.
 
 Question de l'élève :
-{question}
+{current_question}
 
 Passages disponibles :
 {passages_text}

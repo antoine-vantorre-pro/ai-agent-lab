@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "properties": {
+    "passages_importants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "extrait": { "type": "string" },
+          "raison": { "type": "string" },
+          "debut_caractere": { "type": "integer" },
+          "fin_caractere": { "type": "integer" }
+        },
+        "required": [
+          "extrait",
+          "raison",
+          "debut_caractere",
+          "fin_caractere"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "concepts_abordes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nom": { "type": "string" },
+          "definition_dans_le_document": { "type": "string" }
+        },
+        "required": ["nom", "definition_dans_le_document"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["passages_importants", "concepts_abordes"],
+  "additionalProperties": false
+}
